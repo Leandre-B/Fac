@@ -1,0 +1,9 @@
+begin
+int a = 1;
+a  = a + 3,1212;
++
+**
+-
+*
+string = "Galilée a dit \" la terre tourne\" "
+end
