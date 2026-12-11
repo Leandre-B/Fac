@@ -12,7 +12,6 @@ public:
         _explosions(taille) {};
 
   bool ajouter(entite const &e, position const &p) {
-    // Verfification de la position
     if (!positioncorrecte(p))
       return false;
 
@@ -25,6 +24,10 @@ public:
 
   entite *&acces(position const &p) {
     return _entites[p.x() + p.y() * _taille.x()];
+  }
+
+  explosions const & acces_explosions() {
+    return _explosions;
   }
 
   void sortie_flux(std::ostream &flux) const {
@@ -49,6 +52,12 @@ public:
 
   void etat_suivant() {
     _explosions.vider();
+
+    for(size_t i = 0; i<_entites.size(); ++i) {
+      auto pp = dynamic_cast<produitperissable const *>(p);
+      if (pp != nullptr)
+    }
+
     for (auto bombe = _bombes.begin(); bombe != _bombes.end();) {
       auto etat = bombe->etat_suivant();
       if (etat) {
