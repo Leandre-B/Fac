@@ -16,11 +16,13 @@ void dpl(echiquier const & echi) {
 int main() {
 
   echiquier echi;
-  echi.depart();
+  // echi.depart();
 
-  std::ofstream of("save.txt");
-  echi.sauvegarde(of);
-  of.close();
+  // std::ofstream of("save.txt");
+  // echi.sauvegarde(of);
+  // of.close();
+  std::ifstream ifstr("../save.txt");
+  echi.chargement(ifstr);
 
   std::cout<<"\n\n"; echi.affichage(std::cout); std::cout<<"\n\n";
   dpl(echi);
