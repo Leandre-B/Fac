@@ -20,7 +20,7 @@ public:
   std::string etiquetteexpedition() const { return _nom + " " + _adresse; }
 
   virtual void sortie(std::ostream &os) {
-    switch (typeproprietaire()) {
+    switch (type()) {
     case typeproprietaire::personne:
       os << std::string("Personne ");
       break;
@@ -42,12 +42,12 @@ private:
   std::string _datenaissance;
 
 public:
-  personne(std::string const &nom, std::string const &adresse)
-      : proprietaire(nom, adresse) {}
+  personne(std::string const &nom, std::string const &adresse, std::string const & datenaissance)
+      : proprietaire(nom, adresse), _datenaissance(datenaissance) {}
   typeproprietaire type() const override { return typeproprietaire::personne; }
   void sortie(std::ostream &os) override {
     proprietaire::sortie(os);
-    os << _datenaissance;
+    os << std::string("\nNaiss: ") << _datenaissance;
   }
 };
 
@@ -60,10 +60,10 @@ public:
           std::shared_ptr<personne> const &gerant)
       : proprietaire(nom, adresse), _gerant(gerant) {}
 
-  typeproprietaire type() const override { return typeproprietaire::personne; }
+  typeproprietaire type() const override { return typeproprietaire::societe; }
   void sortie(std::ostream &os) override {
     proprietaire::sortie(os);
-    os << std::string("Gérant : ");
+    os << std::string("\nGérant : \n");
     _gerant->sortie(os);
   }
 };
@@ -79,10 +79,10 @@ public:
       : proprietaire(p1->nom() + " " + p2->nom(), adresse), _personne1(p1),
         _personne2(p2) {}
 
-  typeproprietaire type() const override { return typeproprietaire::personne; }
+  typeproprietaire type() const override { return typeproprietaire::couple; }
   void sortie(std::ostream &os) override {
     proprietaire::sortie(os);
-    os << std::string("Couple : ");
+    os << std::string("\nCouple : ");
     _personne1->sortie(os);
     _personne2->sortie(os);
   }
