@@ -1,0 +1,6 @@
+
+afficher !(0 && 0)
+
+afficher !0 && 0
+afficher -2^2
+fin
