@@ -7,7 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(TP-5-2 main.cpp
     proprietaire.h
-    proprietaire.cc)
+    proprietaire.cc
+    banque.h banque.cc)
 
 include(GNUInstallDirs)
 install(TARGETS TP-5-2
